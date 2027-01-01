@@ -2,23 +2,23 @@
 
 A Python machine learning prototype for recognizing 20 isolated Indian Sign Language (ISL) words from webcam hand landmarks.
 
-MediaPipe extracts two-hand landmarks. The project compares an RBF SVM baseline with a CPU GRU sequence model.
+MediaPipe extracts two-hand landmarks. The project compares an RBF SVM baseline with a CPU GRU sequence model and includes a webcam demo.
 
 ## Current status
 
 - Webcam preview and hand landmark tracking work locally.
 - The recorder saves 30-frame landmark samples.
-- Landmark normalization, baseline training, and GRU training are implemented.
-- The current local set has 87 clips: 66 tagged person1 and 21 tagged person2. The person2 batch is in progress.
+- Landmark normalization, baseline training, GRU training, and the webcam demo are implemented.
+- The current local set has 87 clips across 20 labels. The person2 recording set is partial.
 
-Pilot scores from the earlier 66-clip random sample split:
+Pilot scores from the current 87-clip random sample split:
 
-| Model | Accuracy |
-| --- | ---: |
-| RBF SVM baseline | 0.750 |
-| CPU GRU | 0.850 |
+| Model | Accuracy | Test clips |
+| --- | ---: | ---: |
+| RBF SVM baseline | 0.852 | 27 |
+| CPU GRU | 0.889 | 27 |
 
-Those scores are preliminary. The test split had only 20 clips, with some labels represented by one clip or none, and it was not an unseen-signer test. Retrain after the signer data is complete.
+These are preliminary sample-level results, not an unseen-signer evaluation. The split contains few examples per word, and recordings from the same signer may appear in both training and test sets.
 
 ## Setup on Windows
 
@@ -47,7 +47,7 @@ Preview hand landmarks:
 python hand_preview.py
 ```
 
-Record one word:
+Record 30-frame samples:
 
 ```powershell
 python src\record_samples.py --word hello --signer person1 --count 3
@@ -59,18 +59,21 @@ Record the full word list for another signer. The count is the target total for 
 python src\record_all_words.py --signer person2 --count 3
 ```
 
-Normalize saved samples:
+Normalize saved samples and train the models:
 
 ```powershell
 python src\normalize_landmarks.py
-```
-
-Train the baseline and GRU:
-
-```powershell
 python src\train_baseline.py
 python src\train_gru.py
 ```
+
+Run the webcam demo:
+
+```powershell
+python src\webcam_demo.py
+```
+
+The demo shows the predicted word and confidence. It displays unsure below a 60% confidence threshold. Press Q to close.
 
 ## Vocabulary and dataset
 
