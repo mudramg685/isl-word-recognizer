@@ -44,8 +44,15 @@ def draw_landmark_skeleton(frame, hand, width, height):
         (int(point.x * width), int(point.y * height))
         for point in hand
     ]
-    for start, end in mp.tasks.vision.HandLandmarksConnections.HAND_CONNECTIONS:
-        cv2.line(frame, points[start], points[end], (255, 190, 80), 2, cv2.LINE_AA)
+    for connection in mp.tasks.vision.HandLandmarksConnections.HAND_CONNECTIONS:
+        cv2.line(
+            frame,
+            points[connection.start],
+            points[connection.end],
+            (255, 190, 80),
+            2,
+            cv2.LINE_AA,
+        )
     for point in points:
         cv2.circle(frame, point, 4, (90, 245, 190), -1, cv2.LINE_AA)
         cv2.circle(frame, point, 5, (24, 28, 38), 1, cv2.LINE_AA)
@@ -204,4 +211,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
