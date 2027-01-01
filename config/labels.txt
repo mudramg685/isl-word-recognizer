@@ -8,7 +8,7 @@ hello
 know
 welcome
 play
-secondary
+help
 skin
 small
 specific
