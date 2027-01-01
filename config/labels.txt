@@ -7,7 +7,7 @@ doctor
 hello
 know
 welcome
-pray
+play
 secondary
 skin
 small
