@@ -9,7 +9,7 @@ know
 welcome
 play
 help
-skin
+sick
 small
 specific
 stand
