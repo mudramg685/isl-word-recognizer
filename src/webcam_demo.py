@@ -32,6 +32,54 @@ class GRUClassifier(nn.Module):
         return self.classifier(self.dropout(hidden[-1]))
 
 
+def draw_panel(frame, x, y, width, height, color=(24, 28, 38), alpha=0.88):
+    """Draw a soft translucent HUD panel using OpenCV primitives."""
+    overlay = frame.copy()
+    cv2.rectangle(overlay, (x, y), (x + width, y + height), color, -1)
+    cv2.addWeighted(overlay, alpha, frame, 1.0 - alpha, 0, frame)
+
+
+def draw_landmark_skeleton(frame, hand, width, height):
+    points = [
+        (int(point.x * width), int(point.y * height))
+        for point in hand
+    ]
+    for start, end in mp.tasks.vision.HandLandmarksConnections.HAND_CONNECTIONS:
+        cv2.line(frame, points[start], points[end], (255, 190, 80), 2, cv2.LINE_AA)
+    for point in points:
+        cv2.circle(frame, point, 4, (90, 245, 190), -1, cv2.LINE_AA)
+        cv2.circle(frame, point, 5, (24, 28, 38), 1, cv2.LINE_AA)
+
+
+def draw_hud(frame, prediction, confidence_text):
+    height, width = frame.shape[:2]
+    margin = 18
+    panel_width = min(width - margin * 2, 560)
+    draw_panel(frame, margin, margin, panel_width, 116, alpha=0.9)
+
+    # Small live indicator and title.
+    cv2.circle(frame, (margin + 22, margin + 24), 6, (80, 235, 130), -1, cv2.LINE_AA)
+    cv2.putText(frame, "LIVE  |  ISL WORD RECOGNIZER", (margin + 38, margin + 30),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.52, (210, 218, 232), 1, cv2.LINE_AA)
+
+    word_color = (90, 245, 190) if prediction not in ("unsure", "warming up") else (90, 190, 255)
+    shown_prediction = prediction.upper()
+    cv2.putText(frame, shown_prediction, (margin + 20, margin + 78),
+                cv2.FONT_HERSHEY_SIMPLEX, 1.05, word_color, 2, cv2.LINE_AA)
+    cv2.putText(frame, confidence_text or "Hold a sign steady for a moment", (margin + 22, margin + 102),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.48, (235, 238, 245), 1, cv2.LINE_AA)
+
+    # Compact key hint at the bottom edge.
+    hint = "Q  CLOSE"
+    (text_width, _), _ = cv2.getTextSize(hint, cv2.FONT_HERSHEY_SIMPLEX, 0.48, 1)
+    hint_x = width - text_width - 30
+    hint_y = height - 20
+    draw_panel(frame, hint_x - 12, hint_y - 22, text_width + 24, 34,
+               color=(24, 28, 38), alpha=0.82)
+    cv2.putText(frame, hint, (hint_x, hint_y), cv2.FONT_HERSHEY_SIMPLEX,
+                0.48, (220, 226, 238), 1, cv2.LINE_AA)
+
+
 def normalize_sequence(sequence):
     normalized = np.zeros((sequence.shape[0], 2, 66), dtype=np.float32)
 
@@ -107,13 +155,7 @@ def main():
                         frame_data[hand_index, point_index] = [
                             point.x, point.y, point.z
                         ]
-                        cv2.circle(
-                            frame,
-                            (int(point.x * width), int(point.y * height)),
-                            3,
-                            (0, 255, 0),
-                            -1,
-                        )
+
 
                 frame_buffer.append(frame_data)
                 prediction = "warming up"
@@ -146,26 +188,11 @@ def main():
                         prediction = Counter(prediction_history).most_common(1)[0][0]
                         confidence_text = f"{confidence_value:.0%} confidence"
 
-                cv2.rectangle(frame, (8, 8), (width - 8, 82), (0, 0, 0), -1)
-                cv2.putText(
-                    frame,
-                    f"Prediction: {prediction}",
-                    (20, 38),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.8,
-                    (0, 255, 0) if prediction != "unsure" else (0, 200, 255),
-                    2,
-                )
-                cv2.putText(
-                    frame,
-                    f"{confidence_text}   threshold: {CONFIDENCE_THRESHOLD:.0%}   Q quits",
-                    (20, 68),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.55,
-                    (255, 255, 255),
-                    1,
-                )
-                cv2.imshow("ISL word recognizer", frame)
+                for hand in hands[:2]:
+                    draw_landmark_skeleton(frame, hand, width, height)
+
+                draw_hud(frame, prediction, confidence_text)
+                cv2.imshow("MUDRA | ISL Word Recognizer", frame)
 
                 if cv2.waitKey(1) & 0xFF == ord("q"):
                     break
@@ -177,3 +204,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
