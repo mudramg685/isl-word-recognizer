@@ -4,7 +4,7 @@ bad
 college
 decide
 doctor
-from
+hello
 know
 pain
 pray
