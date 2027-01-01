@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1017">
+  <meta name="description" content="A local webcam prototype exploring recognition of a small set of Indian Sign Language words.">
+  <title>Mudra | ISL Word Recognition</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#camera-section">Skip to camera</a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Mudra, home">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span><strong>MUDRA</strong><small>ISL WORD RECOGNITION</small></span>
+    </a>
+    <div class="local-badge"><span class="dot" aria-hidden="true"></span> Runs on this device</div>
+  </header>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span></span> A small step toward access</div>
+      <h1 id="page-title">Signs deserve to<br><em>be understood.</em></h1>
+      <p class="lede">Explore a webcam based prototype for {{ word_count }} selected Indian Sign Language words. Make a sign, hold it in view, and see the model’s best guess.</p>
+      <div class="notice" role="note"><span aria-hidden="true">ⓘ</span><p><strong>Prototype notice</strong> This project is a learning demo, not a certified translator or replacement for an interpreter. ISL signs can vary by person and region; uncertain results are shown as “Unsure.”</p></div>
+    </section>
+
+    <section class="workspace" id="camera-section" aria-label="Live sign recognition">
+      <div class="camera-card">
+        <div class="card-head">
+          <div><span class="eyebrow small">LIVE CAMERA</span><h2>Your signing space</h2></div>
+          <div class="camera-state" id="camera-state" aria-live="polite"><span class="state-dot"></span><span id="state-text">Camera is off</span></div>
+        </div>
+        <div class="camera-stage" id="camera-stage">
+          <video id="camera-video" autoplay playsinline muted aria-label="Live mirrored webcam preview"></video>
+          <canvas id="landmark-canvas" aria-hidden="true"></canvas>
+          <div class="camera-placeholder" id="camera-placeholder">
+            <div class="camera-icon" aria-hidden="true"><span></span></div>
+            <strong>Your camera stays on this device</strong>
+            <p>Press “Start camera” and allow access when your browser asks.</p>
+          </div>
+          <div class="frame-corner corner-tl"></div><div class="frame-corner corner-tr"></div>
+          <div class="frame-corner corner-bl"></div><div class="frame-corner corner-br"></div>
+          <div class="camera-hud"><span class="live-chip"><i></i> LIVE</span><span>Keep both hands visible</span></div>
+        </div>
+        <div class="camera-controls">
+          <button class="button button-primary" id="start-button" type="button"><span aria-hidden="true">▶</span> Start camera</button>
+          <button class="button button-secondary" id="stop-button" type="button" disabled>Stop camera</button>
+          <span class="privacy-note"><span aria-hidden="true">⌑</span> No camera video is saved</span>
+        </div>
+        <p class="camera-error" id="camera-error" role="alert" hidden></p>
+      </div>
+
+      <aside class="result-card" aria-labelledby="result-title">
+        <div class="result-top"><span class="eyebrow small">MODEL OUTPUT</span><span class="sparkle" aria-hidden="true">✳</span></div>
+        <h2 id="result-title">The sign looks like</h2>
+        <div class="prediction" id="prediction" aria-live="polite" aria-atomic="true">Ready</div>
+        <p class="result-message" id="result-message">Start the camera, then hold a sign steady for a moment.</p>
+        <div class="confidence-block">
+          <div class="confidence-label"><span>Confidence</span><strong id="confidence-value">—</strong></div>
+          <div class="confidence-track" role="progressbar" aria-label="Recognition confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="confidence-bar"></span></div>
+          <p>Low confidence means the model will say “Unsure.”</p>
+        </div>
+        <div class="model-note"><span class="model-note-icon" aria-hidden="true">✦</span><p><strong>Learning in progress</strong><br>The model is still being improved. Treat every result as a guess.</p></div>
+      </aside>
+    </section>
+
+    <section class="howto" aria-labelledby="how-title">
+      <div class="howto-heading"><div class="eyebrow small">GETTING STARTED</div><h2 id="how-title">A simple way to try it</h2></div>
+      <ol class="steps">
+        <li><span class="step-no">01</span><div><strong>Find a clear spot</strong><p>Face the light and leave space around your hands.</p></div></li>
+        <li><span class="step-no">02</span><div><strong>Start the camera</strong><p>Allow webcam access. Your video is processed locally.</p></div></li>
+        <li><span class="step-no">03</span><div><strong>Hold one sign</strong><p>Keep it visible for about three seconds while the model reads the movement.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="word-section" aria-labelledby="words-title">
+      <div><div class="eyebrow small">CURRENT VOCABULARY</div><h2 id="words-title">Words in this prototype</h2><p>These are English glosses for the signs represented in the current model.</p></div>
+      <div class="word-list" id="word-list" aria-label="Recognized word vocabulary">
+        {% for word in labels %}<span>{{ word }}</span>{% endfor %}
+      </div>
+    </section>
+  </main>
+  <footer><span>© MUDRA · ISL recognition prototype</span><span>Made for learning. Built with respect for sign language communities.</span></footer>
+</body>
+</html>
+
