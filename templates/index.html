@@ -3,34 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1017">
-  <meta name="description" content="A local webcam prototype exploring recognition of a small set of Indian Sign Language words.">
-  <title>Mudra | ISL Word Recognition</title>
+  <meta name="theme-color" content="#faf7f0">
+  <meta name="description" content="A friendly student project exploring recognition of a small set of Indian Sign Language signs from a webcam.">
+  <title>Mudra — a little ISL project</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#camera-section">Skip to camera</a>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="Mudra, home">
-      <span class="brand-mark" aria-hidden="true">M</span>
-      <span><strong>MUDRA</strong><small>ISL WORD RECOGNITION</small></span>
+  <a class="skip-link" href="#camera-section">Skip to the webcam</a>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="Mudra home">
+      <span class="brand-mark" aria-hidden="true">m</span>
+      <span class="brand-name">mudra<span class="brand-period">.</span><small>a little ISL project</small></span>
     </a>
-    <div class="local-badge"><span class="dot" aria-hidden="true"></span> Runs on this device</div>
+    <nav aria-label="Main navigation">
+      <a href="#how-it-helps">Why this project</a>
+      <a href="#word-list">Word list</a>
+      <a class="nav-learn" href="https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/" target="_blank" rel="noreferrer">Learn ISL <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
 
-  <main id="top">
-    <section class="intro" aria-labelledby="page-title">
-      <div class="eyebrow"><span></span> A small step toward access</div>
-      <h1 id="page-title">Signs deserve to<br><em>be understood.</em></h1>
-      <p class="lede">Explore a webcam based prototype for {{ word_count }} selected Indian Sign Language words. Make a sign, hold it in view, and see the model’s best guess.</p>
-      <div class="notice" role="note"><span aria-hidden="true">ⓘ</span><p><strong>Prototype notice</strong> This project is a learning demo, not a certified translator or replacement for an interpreter. ISL signs can vary by person and region; uncertain results are shown as “Unsure.”</p></div>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span> A student project about Indian Sign Language</div>
+        <h1 id="page-title">Hi there!<br>Let’s explore <span>ISL.</span></h1>
+        <p class="hero-text">Indian Sign Language is a natural visual language used by Deaf communities across India. It has its own vocabulary and grammar. This project explores a small question: can a laptop camera learn to recognize a few signs?</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#camera-section">Try the webcam <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#how-it-helps">What this project does <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-footnote"><span aria-hidden="true">♥</span> Made with curiosity and respect for ISL and its community.</p>
+      </div>
+      <div class="hero-art" aria-label="A preview of this project’s small vocabulary">
+        <div class="sunburst" aria-hidden="true">✳</div>
+        <div class="art-card art-card-back"><span class="art-scribble" aria-hidden="true">〰</span><span>hands in view</span></div>
+        <div class="art-card art-card-front"><span class="art-number">{{ word_count }}</span><span class="art-label">little words<br>to explore</span><span class="art-sparkle" aria-hidden="true">✦</span></div>
+        <div class="art-caption"><span class="caption-dot"></span> camera → hand landmarks → best guess</div>
+        <span class="art-flower flower-one" aria-hidden="true">✿</span><span class="art-flower flower-two" aria-hidden="true">✧</span>
+      </div>
     </section>
 
-    <section class="workspace" id="camera-section" aria-label="Live sign recognition">
+    <section class="intro-cards" aria-label="About the language and this project">
+      <article class="intro-card language-card">
+        <span class="card-kicker"><span class="kicker-icon" aria-hidden="true">01</span> A little about ISL</span>
+        <h2>A whole visual language.</h2>
+        <p>ISL uses movement, space and expression to communicate. It has its own vocabulary and grammar, and signs can vary across people and regions.</p>
+        <a class="card-link" href="https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/" target="_blank" rel="noreferrer">Explore ISLRTC’s learning resources <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="intro-card project-card">
+        <span class="card-kicker"><span class="kicker-icon lilac" aria-hidden="true">02</span> What I’m building</span>
+        <h2>A tiny AI experiment.</h2>
+        <p>The webcam tracks hand landmarks and a small model guesses one of {{ word_count }} selected word labels. It’s a way to explore machine learning and accessibility—not a tool for translating real conversations.</p>
+        <div class="project-tags"><span>webcam</span><span>hand landmarks</span><span>best guess</span></div>
+      </article>
+    </section>
+
+    <section class="workspace" id="camera-section" aria-label="Try the sign recognizer">
       <div class="camera-card">
         <div class="card-head">
-          <div><span class="eyebrow small">LIVE CAMERA</span><h2>Your signing space</h2></div>
+          <div><span class="eyebrow small"><span class="eyebrow-flower" aria-hidden="true">✿</span> TRY IT OUT</span><h2>Ready when you are.</h2><p>Show a sign you’ve learned and hold it in view for a few seconds.</p></div>
           <div class="camera-state" id="camera-state" aria-live="polite"><span class="state-dot"></span><span id="state-text">Camera is off</span></div>
         </div>
         <div class="camera-stage" id="camera-stage">
@@ -38,52 +70,53 @@
           <canvas id="landmark-canvas" aria-hidden="true"></canvas>
           <div class="camera-placeholder" id="camera-placeholder">
             <div class="camera-icon" aria-hidden="true"><span></span></div>
-            <strong>Your camera stays on this device</strong>
-            <p>Press “Start camera” and allow access when your browser asks.</p>
+            <strong>Your camera stays on your laptop</strong>
+            <p>When you’re ready, press “Start camera” and allow access in your browser.</p>
           </div>
           <div class="frame-corner corner-tl"></div><div class="frame-corner corner-tr"></div>
           <div class="frame-corner corner-bl"></div><div class="frame-corner corner-br"></div>
-          <div class="camera-hud"><span class="live-chip"><i></i> LIVE</span><span>Keep both hands visible</span></div>
+          <div class="camera-hud"><span class="live-chip"><i></i> LIVE</span><span>Find a bright spot ☀</span></div>
         </div>
         <div class="camera-controls">
           <button class="button button-primary" id="start-button" type="button"><span aria-hidden="true">▶</span> Start camera</button>
           <button class="button button-secondary" id="stop-button" type="button" disabled>Stop camera</button>
-          <span class="privacy-note"><span aria-hidden="true">⌑</span> No camera video is saved</span>
+          <span class="privacy-note"><span aria-hidden="true">♡</span> Frames are not saved</span>
         </div>
         <p class="camera-error" id="camera-error" role="alert" hidden></p>
       </div>
 
       <aside class="result-card" aria-labelledby="result-title">
-        <div class="result-top"><span class="eyebrow small">MODEL OUTPUT</span><span class="sparkle" aria-hidden="true">✳</span></div>
-        <h2 id="result-title">The sign looks like</h2>
+        <div class="result-top"><span class="eyebrow small"><span class="eyebrow-flower" aria-hidden="true">✿</span> THE MODEL’S GUESS</span><span class="result-flower" aria-hidden="true">✳</span></div>
+        <h2 id="result-title">It might be…</h2>
         <div class="prediction" id="prediction" aria-live="polite" aria-atomic="true">Ready</div>
-        <p class="result-message" id="result-message">Start the camera, then hold a sign steady for a moment.</p>
+        <p class="result-message" id="result-message">Start the camera, then show one sign at a time.</p>
         <div class="confidence-block">
-          <div class="confidence-label"><span>Confidence</span><strong id="confidence-value">—</strong></div>
-          <div class="confidence-track" role="progressbar" aria-label="Recognition confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="confidence-bar"></span></div>
-          <p>Low confidence means the model will say “Unsure.”</p>
+          <div class="confidence-label"><span>How sure is the model?</span><strong id="confidence-value">—</strong></div>
+          <div class="confidence-track" role="progressbar" aria-label="Model confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="confidence-bar"></span></div>
+          <p>A low score means it will say “Unsure”—that’s okay!</p>
         </div>
-        <div class="model-note"><span class="model-note-icon" aria-hidden="true">✦</span><p><strong>Learning in progress</strong><br>The model is still being improved. Treat every result as a guess.</p></div>
+        <div class="guess-note"><span class="note-heart" aria-hidden="true">♡</span><p><strong>A friendly reminder</strong><br>This is a student model and its guesses can be wrong.</p></div>
       </aside>
     </section>
 
-    <section class="howto" aria-labelledby="how-title">
-      <div class="howto-heading"><div class="eyebrow small">GETTING STARTED</div><h2 id="how-title">A simple way to try it</h2></div>
-      <ol class="steps">
-        <li><span class="step-no">01</span><div><strong>Find a clear spot</strong><p>Face the light and leave space around your hands.</p></div></li>
-        <li><span class="step-no">02</span><div><strong>Start the camera</strong><p>Allow webcam access. Your video is processed locally.</p></div></li>
-        <li><span class="step-no">03</span><div><strong>Hold one sign</strong><p>Keep it visible for about three seconds while the model reads the movement.</p></div></li>
-      </ol>
+    <section class="howto" id="how-it-helps" aria-labelledby="how-title">
+      <div class="section-heading"><span class="eyebrow small"><span class="eyebrow-flower" aria-hidden="true">✿</span> WHY THIS PROJECT</span><h2 id="how-title">A small tool, with a small job.</h2><p>This demo is here to make one machine-learning idea easier to see—and to invite people to learn more about ISL.</p></div>
+      <div class="help-grid">
+        <article class="help-card"><span class="help-icon mint-icon" aria-hidden="true">01</span><h3>Try a sign you know</h3><p>Choose a word from the list below after learning its sign from a trusted ISL resource or teacher.</p></article>
+        <article class="help-card"><span class="help-icon lilac-icon" aria-hidden="true">02</span><h3>See what the camera sees</h3><p>The little dots trace hand landmarks. They help the model look at movement instead of saving your video.</p></article>
+        <article class="help-card"><span class="help-icon peach-icon" aria-hidden="true">03</span><h3>Notice where AI gets stuck</h3><p>Lighting, signing style and our small dataset can change the result. “Unsure” is an honest answer.</p></article>
+      </div>
+      <div class="respect-note"><span aria-hidden="true">✦</span><p><strong>ISL belongs to its community.</strong> This project is still learning. For communication or learning signs, please rely on Deaf ISL teachers, qualified interpreters and trusted resources—not this model.</p></div>
     </section>
 
-    <section class="word-section" aria-labelledby="words-title">
-      <div><div class="eyebrow small">CURRENT VOCABULARY</div><h2 id="words-title">Words in this prototype</h2><p>These are English glosses for the signs represented in the current model.</p></div>
-      <div class="word-list" id="word-list" aria-label="Recognized word vocabulary">
-        {% for word in labels %}<span>{{ word }}</span>{% endfor %}
-      </div>
+    <section class="word-section" id="word-list" aria-labelledby="words-title">
+      <div class="word-intro"><span class="eyebrow small"><span class="eyebrow-flower" aria-hidden="true">✿</span> THE LITTLE WORD LIST</span><h2 id="words-title">Words this model knows</h2><p>These English words are labels for the signs in the current project. Learn the sign first; then see whether the model can guess it.</p></div>
+      <div class="word-list" aria-label="Recognized word vocabulary">{% for word in labels %}<span>{{ word }}</span>{% endfor %}</div>
     </section>
+
+    <section class="learn-card" aria-labelledby="learn-title"><span class="learn-doodle" aria-hidden="true">✿</span><div><span class="eyebrow small">KEEP LEARNING</span><h2 id="learn-title">Want to learn ISL from people?</h2><p>ISLRTC offers self-learning resources. Start there for signs, language and guidance made for learning ISL.</p></div><a class="button button-light" href="https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/" target="_blank" rel="noreferrer">Visit ISLRTC <span aria-hidden="true">↗</span></a></section>
   </main>
-  <footer><span>© MUDRA · ISL recognition prototype</span><span>Made for learning. Built with respect for sign language communities.</span></footer>
+  <footer><span>made with care · mudra ISL project</span><span>Language info: <a href="https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/" target="_blank" rel="noreferrer">Indian Sign Language Research and Training Centre (ISLRTC) ↗</a></span></footer>
 </body>
 </html>
 
