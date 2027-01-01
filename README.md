@@ -1,82 +1,82 @@
 # Real-Time Indian Sign Language Word Recognition
 
-A Python machine learning project exploring recognition of 20 isolated Indian Sign Language (ISL) words from webcam video. MediaPipe extracts hand landmarks; the planned models are a simple baseline and an LSTM or GRU sequence model.
+A Python machine learning prototype for recognizing 20 isolated Indian Sign Language (ISL) words from webcam hand landmarks.
+
+MediaPipe extracts two-hand landmarks. The project compares an RBF SVM baseline with a CPU GRU sequence model.
 
 ## Current status
 
-- Webcam preview works.
-- MediaPipe detects hand landmarks on the CPU.
-- A recorder saves 30-frame landmark samples by word and signer.
-- Normalization, model training, signer-held-out evaluation, and the live prediction demo are still in progress.
+- Webcam preview and hand landmark tracking work locally.
+- The recorder saves 30-frame landmark samples.
+- Landmark normalization, baseline training, and GRU training are implemented.
+- The current pilot contains 66 clips across 20 labels.
 
-This is an experimental word-recognition prototype, not a general ISL translation system.
+Pilot scores from a random sample split:
+
+| Model | Accuracy |
+| --- | ---: |
+| RBF SVM baseline | 0.750 |
+| CPU GRU | 0.850 |
+
+The test split had only 20 clips, with some labels represented by one clip or none. These scores are preliminary and are not an unseen-signer evaluation. Samples currently use the signer ID person1.
 
 ## Setup on Windows
 
-Use Python 3.13 or a compatible Python version.
+Use Python 3.13 or another version supported by MediaPipe and PyTorch.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 New-Item -ItemType Directory -Force models
 Invoke-WebRequest -Uri "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task" -OutFile "models\hand_landmarker.task"
 ```
 
-Check the webcam:
+## Run the pipeline
+
+Preview the webcam:
 
 ```powershell
 python webcam_check.py
 ```
 
-Press Q to close the preview.
-
-Check hand landmarks:
+Preview hand landmarks:
 
 ```powershell
 python hand_preview.py
 ```
 
-Press Q to close. Green dots indicate detected landmarks.
-
-## Record samples
-
-The recorder captures 30 frames each time you press Space. Press Space once per sample; press Q to stop early.
+Record 30-frame samples. Press Space once per sample and Q to quit:
 
 ```powershell
-python src\record_samples.py --word agree --signer person1 --count 10
+python src\record_samples.py --word hello --signer person1 --count 3
 ```
 
-Use a consistent signer ID such as person1. Record the actual ISL sign for the selected word, following a reliable ISL reference or instructor. For unseen-signer evaluation, recordings from multiple signers are needed.
+Normalize all saved samples:
 
-Samples are saved as compressed NumPy files under data/recordings/<signer>/<word>/.
+```powershell
+python src\normalize_landmarks.py
+```
 
-## Word labels
+Train the baseline:
 
-The starter list is in config/labels.txt. It is based on the 20-word Indian Sign Language Real-life Words dataset, with decide replacing assistance and know replacing become and hello replacing from and welcome replacing pain and play replacing pray and help replacing secondary and sick replacing skin and health replacing small and pay replacing specific and cancel replacing stand and kill replacing today and wear replacing warn and namaste replacing which and month replacing work and week replacing you for this project. The source dataset contains static images, so this project records its own short sequences for temporal modeling. See the [dataset page](https://data.mendeley.com/datasets/s6kgb6r3ss/2).
+```powershell
+python src\train_baseline.py
+```
 
-## Privacy and repository contents
+Train the GRU:
 
-Local recordings, downloaded model files, and the virtual environment are excluded by .gitignore. Do not commit recordings of other people without their informed permission.
+```powershell
+python src\train_gru.py
+```
 
-## Planned work
+## Vocabulary and dataset
 
-1. Normalize landmark sequences.
-2. Train and compare a simple baseline with an LSTM or GRU.
-3. Report accuracy and a confusion matrix using a signer-held-out split.
-4. Build a webcam demo that displays a prediction, confidence, and an unsure result below a confidence threshold.
+The current word list is in [config/labels.txt](config/labels.txt). Labels are English glosses for ISL signs; use a reliable ISL reference or instructor when recording.
 
+The list began from the [Indian Sign Language Real-life Words dataset](https://data.mendeley.com/datasets/s6kgb6r3ss/2), which contains static images. The current vocabulary has been customized, and this project records its own sequences.
 
+## Privacy
 
-
-
-
-
-
-
-
-
-
-
-
-
+Local recordings, downloaded model files, and trained model files are excluded by .gitignore. Webcam previews are not saved as videos; the recorder saves landmark coordinates in local NumPy files.
