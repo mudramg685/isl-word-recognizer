@@ -17,4 +17,4 @@ kill
 wear
 namaste
 month
-you
+week
