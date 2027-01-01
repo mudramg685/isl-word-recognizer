@@ -4,3 +4,6 @@ __pycache__/
 data/
 models/*.task
 *.npz
+models/*.joblib
+models/*.pt
+models/*.pth
