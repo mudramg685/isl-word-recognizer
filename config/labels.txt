@@ -12,7 +12,7 @@ help
 sick
 health
 pay
-stand
+cancel
 today
 warn
 which
