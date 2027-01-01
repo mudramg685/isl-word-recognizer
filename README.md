@@ -53,7 +53,7 @@ Samples are saved as compressed NumPy files under data/recordings/<signer>/<word
 
 ## Word labels
 
-The starter list is in config/labels.txt. It is based on the 20-word Indian Sign Language Real-life Words dataset, with decide replacing assistance and know replacing become and hello replacing from for this project. The source dataset contains static images, so this project records its own short sequences for temporal modeling. See the [dataset page](https://data.mendeley.com/datasets/s6kgb6r3ss/2).
+The starter list is in config/labels.txt. It is based on the 20-word Indian Sign Language Real-life Words dataset, with decide replacing assistance and know replacing become and hello replacing from and welcome replacing pain for this project. The source dataset contains static images, so this project records its own short sequences for temporal modeling. See the [dataset page](https://data.mendeley.com/datasets/s6kgb6r3ss/2).
 
 ## Privacy and repository contents
 
@@ -65,6 +65,7 @@ Local recordings, downloaded model files, and the virtual environment are exclud
 2. Train and compare a simple baseline with an LSTM or GRU.
 3. Report accuracy and a confusion matrix using a signer-held-out split.
 4. Build a webcam demo that displays a prediction, confidence, and an unsure result below a confidence threshold.
+
 
 
 

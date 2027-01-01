@@ -6,7 +6,7 @@ decide
 doctor
 hello
 know
-pain
+welcome
 pray
 secondary
 skin
