@@ -18,7 +18,7 @@ Pilot scores from the current 87-clip random sample split:
 | RBF SVM baseline | 0.852 | 27 |
 | CPU GRU | 0.889 | 27 |
 
-These are preliminary sample-level results, not an unseen-signer evaluation. The split contains few examples per word, and recordings from the same signer may appear in both training and test sets.
+These are preliminary sample-level results. The test set is small, and samples from the same signer can appear in both training and test sets.
 
 ## Setup on Windows
 
@@ -59,13 +59,16 @@ Record the full word list for another signer. The count is the target total for 
 python src\record_all_words.py --signer person2 --count 3
 ```
 
-Normalize saved samples and train the models:
+Normalize saved samples, train the models, and run the available signer-held-out subset evaluation:
 
 ```powershell
 python src\normalize_landmarks.py
 python src\train_baseline.py
 python src\train_gru.py
+python src\evaluate_unseen_signer.py
 ```
+
+The current signer-held-out subset result and confusion matrices are in [reports/unseen_signer_evaluation.md](reports/unseen_signer_evaluation.md). It covers five labels and is not a full 20-word unseen-signer score.
 
 Run the webcam demo:
 
@@ -84,3 +87,4 @@ The list began from the [Indian Sign Language Real-life Words dataset](https://d
 ## Privacy
 
 Local recordings, downloaded model files, and trained model files are excluded by .gitignore. Webcam previews are not saved as videos; the recorder saves landmark coordinates in local NumPy files.
+
