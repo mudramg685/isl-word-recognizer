@@ -11,7 +11,7 @@ play
 help
 sick
 health
-specific
+pay
 stand
 today
 warn
