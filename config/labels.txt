@@ -5,7 +5,7 @@ college
 decide
 doctor
 hello
-know
+rest
 welcome
 play
 help

@@ -80,3 +80,4 @@ The list began from the [Indian Sign Language Real-life Words dataset](https://d
 ## Privacy
 
 Local recordings, downloaded model files, and trained model files are excluded by .gitignore. Webcam previews are not saved as videos; the recorder saves landmark coordinates in local NumPy files.
+
