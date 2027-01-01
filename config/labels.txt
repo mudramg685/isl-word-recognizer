@@ -13,7 +13,7 @@ sick
 health
 pay
 cancel
-today
+kill
 warn
 which
 work
