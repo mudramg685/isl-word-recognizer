@@ -9,16 +9,16 @@ MediaPipe extracts two-hand landmarks. The project compares an RBF SVM baseline 
 - Webcam preview and hand landmark tracking work locally.
 - The recorder saves 30-frame landmark samples.
 - Landmark normalization, baseline training, and GRU training are implemented.
-- The current pilot contains 66 clips across 20 labels.
+- The current local set has 87 clips: 66 tagged person1 and 21 tagged person2. The person2 batch is in progress.
 
-Pilot scores from a random sample split:
+Pilot scores from the earlier 66-clip random sample split:
 
 | Model | Accuracy |
 | --- | ---: |
 | RBF SVM baseline | 0.750 |
 | CPU GRU | 0.850 |
 
-The test split had only 20 clips, with some labels represented by one clip or none. These scores are preliminary and are not an unseen-signer evaluation. Samples currently use the signer ID person1.
+Those scores are preliminary. The test split had only 20 clips, with some labels represented by one clip or none, and it was not an unseen-signer test. Retrain after the signer data is complete.
 
 ## Setup on Windows
 
@@ -47,27 +47,28 @@ Preview hand landmarks:
 python hand_preview.py
 ```
 
-Record 30-frame samples. Press Space once per sample and Q to quit:
+Record one word:
 
 ```powershell
 python src\record_samples.py --word hello --signer person1 --count 3
 ```
 
-Normalize all saved samples:
+Record the full word list for another signer. The count is the target total for each word, so rerunning resumes at incomplete words:
+
+```powershell
+python src\record_all_words.py --signer person2 --count 3
+```
+
+Normalize saved samples:
 
 ```powershell
 python src\normalize_landmarks.py
 ```
 
-Train the baseline:
+Train the baseline and GRU:
 
 ```powershell
 python src\train_baseline.py
-```
-
-Train the GRU:
-
-```powershell
 python src\train_gru.py
 ```
 
@@ -80,4 +81,3 @@ The list began from the [Indian Sign Language Real-life Words dataset](https://d
 ## Privacy
 
 Local recordings, downloaded model files, and trained model files are excluded by .gitignore. Webcam previews are not saved as videos; the recorder saves landmark coordinates in local NumPy files.
-
