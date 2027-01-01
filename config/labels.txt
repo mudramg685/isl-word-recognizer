@@ -14,7 +14,7 @@ health
 pay
 cancel
 kill
-warn
+wear
 which
 work
 you
