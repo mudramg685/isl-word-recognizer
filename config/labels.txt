@@ -10,7 +10,7 @@ welcome
 play
 help
 sick
-small
+health
 specific
 stand
 today
