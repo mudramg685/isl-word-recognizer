@@ -19,6 +19,7 @@
     <nav aria-label="Main navigation">
       <a href="#how-it-helps">Why this project</a>
       <a href="#word-list">Word list</a>
+      <a href="#results">Results</a>
       <a class="nav-learn" href="https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/" target="_blank" rel="noreferrer">Learn ISL <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -57,6 +58,18 @@
         <p>The webcam tracks hand landmarks and a small model guesses one of {{ word_count }} selected word labels. It’s a way to explore machine learning and accessibility—not a tool for translating real conversations.</p>
         <div class="project-tags"><span>webcam</span><span>hand landmarks</span><span>best guess</span></div>
       </article>
+    </section>
+
+    <section class="practice-card" id="practice" aria-labelledby="practice-title">
+      <div class="practice-step">01</div>
+      <div class="practice-copy"><span class="eyebrow small">LEARN, THEN TRY</span><h2 id="practice-title">Pick a word and look up its sign.</h2><p>Choose one of our English labels. The ISLRTC dictionary has sign videos; look up the word there, then come back and try the sign. Some English labels may not have a one-to-one sign; check the context and any regional variants.</p></div>
+      <div class="practice-actions">
+        <label for="practice-word">Choose a word</label>
+        <select id="practice-word" aria-describedby="practice-help">{% for word in labels %}<option value="{{ word }}">{{ word|capitalize }}</option>{% endfor %}</select>
+        <p id="practice-help" class="practice-help">The link opens the dictionary so you can search this word.</p>
+        <a class="button button-light" id="dictionary-link" href="https://islrtc.nic.in/isl-dictionary/" target="_blank" rel="noreferrer">Look up “{{ labels[0] }}” in ISLRTC Dictionary <span aria-hidden="true">↗</span></a>
+        <a class="practice-return" href="#camera-section">I’ve checked the sign — go to camera ↓</a>
+      </div>
     </section>
 
     <section class="workspace" id="camera-section" aria-label="Try the sign recognizer">
@@ -114,9 +127,20 @@
       <div class="word-list" aria-label="Recognized word vocabulary">{% for word in labels %}<span>{{ word }}</span>{% endfor %}</div>
     </section>
 
+    <section class="evaluation" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><span class="eyebrow small"><span class="eyebrow-flower" aria-hidden="true">✿</span> SHOWING OUR WORK</span><h2 id="results-title">How well does it do so far?</h2><p>The current dataset has 87 clips across 20 labels from two signer IDs; person2’s recordings cover only part of the vocabulary. Read each split and sample count with its score.</p></div>
+      <div class="table-wrap"><table><caption>Accuracy on the current pilot dataset</caption><thead><tr><th scope="col">Evaluation</th><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Test clips</th></tr></thead><tbody>
+        <tr><th scope="rowgroup" rowspan="2">Random clip split<br><span>same signer may be in train and test</span></th><td>RBF SVM baseline</td><td>85.2%</td><td>27</td></tr>
+        <tr><td>CPU GRU</td><td>88.9%</td><td>27</td></tr>
+        <tr><th scope="rowgroup" rowspan="2">Unseen signer<br><span>person2 held out</span></th><td>RBF SVM baseline</td><td>60.0% <small>(9/15)</small></td><td>15</td></tr>
+        <tr><td>CPU GRU</td><td>46.7% <small>(7/15)</small></td><td>15</td></tr>
+      </tbody></table></div>
+      <p class="evaluation-caveat"><strong>What these results mean:</strong> the unseen-signer check covers only afraid, college, decide, doctor and hello, with three test clips per word. It is not a full 20-word test. Scores can change with more signers, samples, lighting and signing styles.</p>
+      <details class="confusion-details"><summary>See the five-word confusion matrices</summary><div class="matrix-grid"><figure><img src="{{ url_for('report_image', filename='unseen_signer_baseline_confusion_matrix.png') }}" alt="Confusion matrix for the RBF SVM baseline evaluated on 15 person2 clips across five words"><figcaption>RBF SVM · unseen signer</figcaption></figure><figure><img src="{{ url_for('report_image', filename='unseen_signer_gru_confusion_matrix.png') }}" alt="Confusion matrix for the CPU GRU evaluated on 15 person2 clips across five words"><figcaption>CPU GRU · unseen signer</figcaption></figure></div></details>
+    </section>
+
     <section class="learn-card" aria-labelledby="learn-title"><span class="learn-doodle" aria-hidden="true">✿</span><div><span class="eyebrow small">KEEP LEARNING</span><h2 id="learn-title">Want to learn ISL from people?</h2><p>ISLRTC offers self-learning resources. Start there for signs, language and guidance made for learning ISL.</p></div><a class="button button-light" href="https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/" target="_blank" rel="noreferrer">Visit ISLRTC <span aria-hidden="true">↗</span></a></section>
   </main>
   <footer><span>made with care · mudra ISL project</span><span>Language info: <a href="https://islrtc.nic.in/online-basic-isl-course-in-self-learning-mode/" target="_blank" rel="noreferrer">Indian Sign Language Research and Training Centre (ISLRTC) ↗</a></span></footer>
 </body>
 </html>
-

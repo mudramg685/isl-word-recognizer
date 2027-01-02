@@ -7,7 +7,7 @@ import cv2
 import mediapipe as mp
 import numpy as np
 import torch
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, abort, jsonify, render_template, request, send_from_directory
 
 from webcam_demo import (
     CONFIDENCE_THRESHOLD,
@@ -52,6 +52,17 @@ last_timestamp_ms = 0
 @app.get("/")
 def index():
     return render_template("index.html", word_count=len(labels), labels=labels)
+
+
+@app.get("/reports/<filename>")
+def report_image(filename):
+    allowed_images = {
+        "unseen_signer_baseline_confusion_matrix.png",
+        "unseen_signer_gru_confusion_matrix.png",
+    }
+    if filename not in allowed_images:
+        abort(404)
+    return send_from_directory(BASE_DIR / "reports", filename)
 
 
 @app.get("/api/health")
@@ -152,4 +163,3 @@ if __name__ == "__main__":
     # Local development only: the camera and model run on this computer.
     print("Open http://127.0.0.1:5000 in your browser. Press Ctrl+C to stop.")
     app.run(host="127.0.0.1", port=5000, threaded=False, debug=False)
-

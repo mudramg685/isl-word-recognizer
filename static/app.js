@@ -11,6 +11,8 @@ const confidenceTrack = document.querySelector(".confidence-track");
 const messageNode = document.querySelector("#result-message");
 const stateText = document.querySelector("#state-text");
 const errorNode = document.querySelector("#camera-error");
+const practiceWord = document.querySelector("#practice-word");
+const dictionaryLink = document.querySelector("#dictionary-link");
 const captureCanvas = document.createElement("canvas");
 let cameraStream = null;
 let running = false;
@@ -131,7 +133,7 @@ async function startCamera() {
   } catch (error) {
     stopCamera();
     const permissionHelp = error.name === "NotAllowedError"
-      ? " Allow camera access in your browser’s site permissions, then try again."
+      ? " This browser blocked camera access. Open this page in regular Chrome, allow Camera for 127.0.0.1, then reload."
       : " Check that your webcam is connected and not being used by another app.";
     errorNode.textContent = `Could not start the webcam.${permissionHelp}`;
     errorNode.hidden = false;
@@ -159,6 +161,13 @@ function stopCamera() {
   void fetch("/api/reset", { method: "POST" }).catch(() => {});
 }
 
+function updateDictionaryLink() {
+  const word = practiceWord.value;
+  dictionaryLink.textContent = `Look up “${word}” in ISLRTC Dictionary ↗`;
+}
+
+practiceWord.addEventListener("change", updateDictionaryLink);
+updateDictionaryLink();
 startButton.addEventListener("click", startCamera);
 stopButton.addEventListener("click", stopCamera);
 window.addEventListener("pagehide", () => {

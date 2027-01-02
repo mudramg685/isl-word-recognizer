@@ -78,8 +78,9 @@ python src\web_app.py
 
 Open `http://127.0.0.1:5000` in a browser, choose **Start camera**, and allow webcam access. The browser sends small camera frames only to the local Python server on your computer; frames are processed in memory and are not saved. Press **Stop camera** to end the stream, or Ctrl+C in PowerShell to stop the server. This is a local development app, not a public production website.
 
-The page uses the current GRU checkpoint at `models\gru_cpu.pt` and MediaPipe task file at `models\hand_landmarker.task`. It does not retrain models.
-Run the webcam demo:
+The page uses the current GRU checkpoint at `models\gru_cpu.pt` and MediaPipe task file at `models\hand_landmarker.task`. It does not retrain models. The practice flow links to the official ISLRTC dictionary so visitors can look up a word before trying it; the site does not copy or host dictionary videos. A results section shows both random-split and signer-held-out pilot scores, the five-word scope, and confusion matrices.
+
+Run the OpenCV webcam demo:
 
 ```powershell
 python src\webcam_demo.py
@@ -96,6 +97,3 @@ The list began from the [Indian Sign Language Real-life Words dataset](https://d
 ## Privacy
 
 Local recordings, downloaded model files, and trained model files are excluded by .gitignore. Webcam previews are not saved as videos; the recorder saves landmark coordinates in local NumPy files.
-
-
-
